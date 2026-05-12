@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Rápido — Studio D3D</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --mostarda: #C98A00;
+    --marrom: #6B4C1E;
+    --vinho: #8B1A4A;
+    --quase-preto: #2E1F2E;
+    --cimento: #D9D6D0;
+    --cimento-escuro: #C4C0B8;
+    --branco: #F8F6F2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--branco);
+    color: var(--quase-preto);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── CAPA ── */
+  .cover {
+    background-color: var(--quase-preto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: var(--mostarda);
+    opacity: 0.06;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--vinho);
+    opacity: 0.08;
+  }
+
+  .cover-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--mostarda);
+    text-transform: uppercase;
+  }
+
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 40px;
+  }
+
+  .cover-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cimento-escuro);
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.0;
+    color: var(--branco);
+    margin-bottom: 8px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--mostarda);
+  }
+
+  .cover-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--cimento);
+    opacity: 0.5;
+    margin-top: 32px;
+    max-width: 440px;
+    line-height: 1.8;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-client {
+    font-size: 13px;
+    color: var(--cimento);
+    opacity: 0.5;
+  }
+
+  .cover-client strong {
+    display: block;
+    font-weight: 600;
+    color: var(--cimento);
+    opacity: 1;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .cover-designer {
+    text-align: right;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cimento);
+    opacity: 0.35;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background-color: var(--mostarda);
+    padding: 80px 60px;
+  }
+
+  .intro p {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--quase-preto);
+    max-width: 680px;
+  }
+
+  .intro p strong {
+    font-weight: 600;
+  }
+
+  /* ── AVISO ── */
+  .notice {
+    background-color: var(--marrom);
+    padding: 60px;
+  }
+
+  .notice-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--mostarda);
+    margin-bottom: 20px;
+  }
+
+  .notice h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--branco);
+    margin-bottom: 32px;
+  }
+
+  .notice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .notice-item {
+    border-left: 2px solid var(--mostarda);
+    padding-left: 20px;
+  }
+
+  .notice-item h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mostarda);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .notice-item p {
+    font-size: 14px;
+    color: var(--cimento);
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+
+  /* ── PASTAS ── */
+  .section {
+    padding: 80px 60px;
+  }
+
+  .section:nth-child(odd) {
+    background-color: var(--branco);
+  }
+
+  .section:nth-child(even) {
+    background-color: #EFECE7;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cimento-escuro);
+  }
+
+  .section-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--cimento-escuro);
+    flex-shrink: 0;
+  }
+
+  .section-title-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--quase-preto);
+    line-height: 1.1;
+  }
+
+  .section-title-block .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mostarda);
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--quase-preto);
+    opacity: 0.7;
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+
+  .files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .file-tag {
+    background-color: var(--quase-preto);
+    color: var(--cimento);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-tag::before {
+    content: '↳';
+    color: var(--mostarda);
+    font-size: 14px;
+  }
+
+  .file-tag.sub {
+    background-color: transparent;
+    border: 1px solid var(--cimento-escuro);
+    color: var(--quase-preto);
+    opacity: 0.7;
+    font-size: 11px;
+  }
+
+  .how-to {
+    background-color: var(--quase-preto);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+
+  .how-to h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mostarda);
+    margin-bottom: 10px;
+  }
+
+  .how-to p {
+    font-size: 14px;
+    color: var(--cimento);
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+  /* ── RESUMO ── */
+  .summary {
+    background-color: var(--quase-preto);
+    padding: 80px 60px;
+  }
+
+  .summary h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--branco);
+    margin-bottom: 8px;
+  }
+
+  .summary-sub {
+    font-size: 14px;
+    color: var(--cimento);
+    opacity: 0.4;
+    margin-bottom: 48px;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .summary-table tr {
+    border-bottom: 1px solid rgba(217,214,208,0.1);
+  }
+
+  .summary-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .summary-table td {
+    padding: 18px 0;
+    font-size: 14px;
+    color: var(--cimento);
+    opacity: 0.75;
+    vertical-align: top;
+  }
+
+  .summary-table td:first-child {
+    width: 55%;
+    padding-right: 40px;
+    line-height: 1.6;
+  }
+
+  .summary-table td:last-child {
+    font-weight: 600;
+    color: var(--mostarda);
+    opacity: 1;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background-color: var(--marrom);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer-thanks {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--branco);
+    max-width: 400px;
+    line-height: 1.3;
+  }
+
+  .footer-thanks em {
+    font-style: italic;
+    color: var(--mostarda);
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+
+  .footer-contact p {
+    font-size: 13px;
+    color: var(--cimento);
+    opacity: 0.6;
+    line-height: 2;
+  }
+
+  .footer-contact strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mostarda);
+    margin-bottom: 12px;
+    opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    .cover, .intro, .notice, .section, .summary, .footer { padding: 40px 28px; }
+    .cover-title { font-size: 48px; }
+    .section-number { font-size: 44px; }
+    .footer { flex-direction: column; }
+    .footer-contact { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="cover">
+  <div class="cover-tag">Studio D3D • Interior Design</div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">Pack de arquivos — Guia rápido</div>
+    <h1 class="cover-title">Tudo <em>organizado,</em><br>pronto para usar.</h1>
+    <p class="cover-subtitle">Este guia explica o que há em cada pasta do seu pack e como utilizar cada arquivo corretamente. Leia com atenção antes de começar.</p>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-client">
+      <strong>Deyse Braga</strong>
+      Studio D3D • Interior Design
+    </div>
+    <div class="cover-designer">
+      Luiz Oliveira<br>Designer Estrategista de Marcas<br>Maio de 2026
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <p>Olá, <strong>Deyse!</strong> Seja bem-vinda ao universo da sua nova marca. É com grande satisfação que entrego o pack com todos os arquivos da identidade visual do Studio D3D. Para garantir que você aproveite ao máximo cada um deles e saiba exatamente onde encontrar o que precisa, preparei este guia rápido.</p>
+</section>
+
+<!-- AVISO IMPORTANTE -->
+<section class="notice">
+  <div class="notice-tag">Aviso importante</div>
+  <h2>Armazenamento e backup dos seus arquivos</h2>
+  <div class="notice-grid">
+    <div class="notice-item">
+      <h3>Prazo de disponibilidade</h3>
+      <p>Todos os arquivos estarão disponíveis para download no link do Drive pelo período de <strong>30 dias</strong> a partir da data de hoje.</p>
+    </div>
+    <div class="notice-item">
+      <h3>Sua responsabilidade</h3>
+      <p>É fundamental que você faça o download de todos os arquivos e os salve em um local seguro — computador, HD externo ou outra nuvem. Recomendamos ao menos uma cópia de backup.</p>
+    </div>
+    <div class="notice-item">
+      <h3>Exclusão dos arquivos</h3>
+      <p>Após 30 dias, todos os arquivos do projeto serão permanentemente excluídos da minha nuvem e do meu computador.</p>
+    </div>
+    <div class="notice-item">
+      <h3>Reenvio futuro</h3>
+      <p>A responsabilidade pela guarda dos arquivos é inteiramente sua após o download. Reenvios após o prazo estão sujeitos a taxa administrativa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01. CERTIFICADO -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-title-block">
+      <div class="section-label">Proteção jurídica</div>
+      <h2>Certificado de Anterioridade</h2>
+    </div>
+  </div>
+  <p class="section-desc">Este arquivo é a prova jurídica de criação e autoria do projeto de identidade visual do Studio D3D.</p>
+  <div class="files-grid">
+    <div class="file-tag">Certificado de Registro</div>
+  </div>
+  <div class="how-to">
+    <h4>Como usar</h4>
+    <p>Guarde este certificado em um local seguro. Ele é a sua garantia e respaldo em caso de futuras disputas sobre plágio ou autoria do design. Não precisa ser utilizado no dia a dia — serve como proteção a longo prazo.</p>
+  </div>
+</section>
+
+<!-- 02. RGB -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title-block">
+      <div class="section-label">Para o mundo digital</div>
+      <h2>Arquivos RGB</h2>
+    </div>
+  </div>
+  <p class="section-desc">Contém todos os arquivos no sistema de cores RGB — o padrão para qualquer material exibido em telas: redes sociais, site, apresentações digitais e vídeos.</p>
+
+  <div class="files-grid">
+    <div class="file-tag">Logotipo e variações</div>
+    <div class="file-tag">Estampa</div>
+    <div class="file-tag">Instagram — Foto de perfil</div>
+    <div class="file-tag">Instagram — Capa de destaques</div>
+    <div class="file-tag">Instagram — Posts</div>
+  </div>
+
+  <div class="how-to">
+    <h4>Como usar</h4>
+    <p>Use estes arquivos exclusivamente para aplicações digitais. Ao postar nas redes sociais, criar um site ou enviar algo por e-mail, estes são os arquivos corretos. <strong>Nunca envie arquivos RGB para a gráfica</strong> — as cores podem sair erradas na impressão.</p>
+  </div>
+</section>
+
+<!-- 03. CMYK -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title-block">
+      <div class="section-label">Para o mundo impresso</div>
+      <h2>Arquivos CMYK</h2>
+    </div>
+  </div>
+  <p class="section-desc">Contém os arquivos no sistema de cores CMYK — o padrão universal para impressão. As cores são criadas pela mistura de 4 tintas, garantindo fidelidade em materiais físicos.</p>
+
+  <div class="files-grid">
+    <div class="file-tag">Logotipo e variações</div>
+    <div class="file-tag">Estampa</div>
+    <div class="file-tag">Cartão de visitas</div>
+    <div class="file-tag">Panfleto</div>
+  </div>
+
+  <div class="how-to">
+    <h4>Como usar</h4>
+    <p>Sempre que for mandar algo para a gráfica imprimir — cartões de visita, panfletos, adesivos, tapumes — use os arquivos desta pasta. Informe ao gráfico que os arquivos já estão em CMYK e prontos para impressão. Se a gráfica perguntar pela "cor especial" da marca, consulte o Manual para obter os códigos Pantone.</p>
+  </div>
+</section>
+
+<!-- 04. MANUAL -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-title-block">
+      <div class="section-label">As regras do jogo</div>
+      <h2>Manual de Marca</h2>
+    </div>
+  </div>
+  <p class="section-desc">O guia mestre da sua marca. Define todas as regras para o uso correto da identidade visual: logotipo, cores, tipografia, grafismos e aplicações.</p>
+
+  <div class="files-grid">
+    <div class="file-tag">Manual_StudioD3D_V01.pdf</div>
+  </div>
+
+  <div class="how-to">
+    <h4>Como usar</h4>
+    <p>Consulte-o sempre que tiver dúvida sobre como usar a marca. <strong>Sempre que um fornecedor for criar algo para você</strong> — gráfica, social media, web designer — envie este manual a ele. É a garantia de que sua marca será aplicada corretamente por qualquer profissional, agora ou no futuro.</p>
+  </div>
+</section>
+
+<!-- 05. APRESENTAÇÃO E DOCUMENTOS DO PROJETO -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-title-block">
+      <div class="section-label">Documentos do projeto</div>
+      <h2>Arquivos do Drive</h2>
+    </div>
+  </div>
+  <p class="section-desc">Além do pack de arquivos finais, os documentos a seguir foram compartilhados ao longo do projeto e estão disponíveis no Drive para consulta.</p>
+
+  <div class="files-grid">
+    <div class="file-tag">Contrato</div>
+    <div class="file-tag">Boas-vindas</div>
+    <div class="file-tag">Direcionamento estratégico</div>
+    <div class="file-tag">Cronograma do projeto</div>
+    <div class="file-tag">Apresentação final da identidade visual</div>
+  </div>
+
+  <div class="how-to">
+    <h4>Como usar</h4>
+    <p>A <strong>apresentação final da identidade visual</strong> é o documento que conta a história e os conceitos por trás de cada decisão da marca — ideal para compartilhar com parceiros, colaboradores e fornecedores que precisam entender o espírito do Studio D3D. O <strong>direcionamento estratégico</strong> serve como referência de posicionamento para todas as comunicações da marca.</p>
+  </div>
+</section>
+
+<!-- RESUMO RÁPIDO -->
+<section class="summary">
+  <h2>Resumo rápido</h2>
+  <p class="summary-sub">O que eu uso para...?</p>
+  <table class="summary-table">
+    <tr>
+      <td>Postar no Instagram ou Facebook</td>
+      <td>02. RGB</td>
+    </tr>
+    <tr>
+      <td>Enviar para a gráfica imprimir algo</td>
+      <td>03. CMYK</td>
+    </tr>
+    <tr>
+      <td>Saber o código exato de uma cor ou regra de uso da marca</td>
+      <td>04. Manual de Marca</td>
+    </tr>
+    <tr>
+      <td>Proteger legalmente a autoria do design</td>
+      <td>01. Certificado</td>
+    </tr>
+    <tr>
+      <td>Explicar o conceito da marca para alguém</td>
+      <td>05. Apresentação final</td>
+    </tr>
+    <tr>
+      <td>Consultar o posicionamento e a estratégia da marca</td>
+      <td>05. Direcionamento estratégico</td>
+    </tr>
+    <tr>
+      <td>Criar posts prontos para o Instagram</td>
+      <td>02. RGB → Posts / Destaques</td>
+    </tr>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-thanks">
+    Obrigado por participar<br>dessa <em>jornada</em> comigo.
+  </div>
+  <div class="footer-contact">
+    <strong>Luiz Oliveira</strong>
+    <p>
+      olldsgn@outlook.com<br>
+      linktr.ee/olldesign_<br>
+      @olldsgn_<br>
+      Curitiba, Paraná — Maio de 2026
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
